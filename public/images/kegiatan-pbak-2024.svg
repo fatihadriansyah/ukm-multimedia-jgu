@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780" role="img">
+    <defs>
+      <linearGradient id="ag" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#042857"/>
+        <stop offset="60%" stop-color="#0074b8"/>
+        <stop offset="100%" stop-color="#48cae4"/>
+      </linearGradient>
+    </defs>
+    <rect width="1100" height="780" fill="url(#ag)"/>
+    <circle cx="858" cy="218" r="203" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="3"/>
+    <circle cx="858" cy="218" r="109" fill="#fff" fill-opacity="0.1"/>
+    <rect x="64" y="64" width="120" height="4" rx="2" fill="#fff" fill-opacity="0.6"/>
+    <text x="64" y="632" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="-3" fill="#fff">PBAK 2024</text>
+    <text x="68" y="686" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="28" fill="#d9f4ff">Liputan Mahasiswa Baru JGU</text>
+    <text x="68" y="728" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-size="18" fill="#bce9ff" fill-opacity="0.72">Placeholder galeri — ganti kegiatan-pbak-2024.svg</text>
+  </svg>

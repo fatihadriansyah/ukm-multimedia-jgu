@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light Mode (Default) — Putih bersih & Biru identitas logo UKM Multimedia JGU */
+  --bg: #ffffff;
+  --bg-soft: #f4f8fc;
+  --surface: #ffffff;
+  --surface-elevated: #edf4fb;
+  --text: #081426;
+  --text-muted: #425570;
+  --text-subtle: #667994;
+  --border: rgba(8, 20, 38, 0.1);
+  --border-strong: rgba(8, 20, 38, 0.2);
+
+  --accent: #0066b8;
+  --accent-light: #00a8e8;
+  --accent-dark: #003b82;
+  --accent-soft: rgba(0, 102, 184, 0.09);
+  --accent-contrast: #ffffff;
+
+  --nav-bg: rgba(255, 255, 255, 0.78);
+  --nav-border: rgba(8, 20, 38, 0.08);
+  --ticker-bg: #081426;
+  --ticker-text: #f4f8fc;
+  --modal-backdrop: rgba(8, 20, 38, 0.62);
+  --shadow-soft: 0 20px 50px -28px rgba(0, 59, 130, 0.22);
+  --logo-filter: none;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Dark Mode — Hitam obsidian & Ungu elektrik yang elegan */
+  --bg: #07070d;
+  --bg-soft: #10101b;
+  --surface: #10101b;
+  --surface-elevated: #171726;
+  --text: #f4f4f8;
+  --text-muted: #b6b6c9;
+  --text-subtle: #8888a3;
+  --border: rgba(244, 244, 248, 0.11);
+  --border-strong: rgba(244, 244, 248, 0.24);
+
+  --accent: #8b5cf6;
+  --accent-light: #a855f7;
+  --accent-dark: #6d28d9;
+  --accent-soft: rgba(139, 92, 246, 0.14);
+  --accent-contrast: #ffffff;
+
+  --nav-bg: rgba(12, 12, 20, 0.78);
+  --nav-border: rgba(244, 244, 248, 0.11);
+  --ticker-bg: #141225;
+  --ticker-text: #f4f4f8;
+  --modal-backdrop: rgba(5, 5, 10, 0.78);
+  --shadow-soft: 0 24px 60px -30px rgba(0, 0, 0, 0.75);
+  --logo-filter: drop-shadow(0 6px 24px rgba(139, 92, 246, 0.25));
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--text);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-subtle: var(--text-subtle);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  scroll-behavior: auto; /* Lenis menangani smooth scroll */
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Theme transition applied only to layout containers & interactive controls
+   so scrolling stays silky smooth at 60fps */
+header,
+footer,
+section,
+main,
+article,
+button,
+a {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.32s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Marquee ticker animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle selection styling */
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Utility classes for editorial layout */
+.container-editorial {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Clean horizontal swipe containers on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

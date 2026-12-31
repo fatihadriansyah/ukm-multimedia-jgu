@@ -50,15 +50,6 @@ export function HeroSection() {
           {/* Left: Headline, Short Copy & CTA */}
           <div className="order-2 flex flex-col gap-6 lg:order-1 lg:col-span-7">
             <div>
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="mb-4 text-sm font-semibold tracking-wide text-accent sm:mb-5 sm:text-[15px]"
-              >
-                {brandInfo.university} &middot; {brandInfo.cabinetFull}
-              </motion.p>
-
               <h1
                 ref={headlineRef}
                 className="font-display text-[clamp(2.85rem,7.2vw,6.2rem)] font-bold leading-[0.94] tracking-[-0.04em] text-ink"
@@ -92,8 +83,9 @@ export function HeroSection() {
               transition={{ duration: 0.6, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="max-w-[44ch] text-[15px] leading-[1.7] text-ink-muted sm:text-[16.5px]"
             >
-              Ruang kolektif mahasiswa untuk fotografi, videografi, desain visual,
-              dan jurnalistik kampus. Bergerak jujur, rapi, dan searah menuju{" "}
+              Ruang kolektif mahasiswa {brandInfo.university} untuk fotografi,
+              videografi, desain visual, dan jurnalistik kampus. Bergerak jujur,
+              rapi, dan searah menuju{" "}
               <strong className="font-semibold text-ink">#{brandInfo.tagline}</strong>.
             </motion.p>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -78,8 +79,8 @@ function RosterCard({ member }: { member: RosterMemberItem }) {
         <h3 className="truncate font-display text-[13px] font-bold leading-tight tracking-tight text-ink sm:text-[17px]">
           {member.nickname}
         </h3>
-        <p className="mt-0.5 truncate text-[10px] font-semibold text-accent sm:text-xs">
-          {member.role ?? member.department}
+        <p className="mt-0.5 line-clamp-2 text-[10px] font-semibold leading-snug text-accent sm:text-xs">
+          {member.major}
         </p>
       </div>
     </article>
@@ -87,6 +88,11 @@ function RosterCard({ member }: { member: RosterMemberItem }) {
 }
 
 export function MembersDirectoryClient() {
+  useEffect(() => {
+    // Pastikan halaman anggota selalu terbuka dari paling atas
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, []);
+
   return (
     <section className="bg-bg pb-20 pt-28 sm:pb-28 sm:pt-36">
       <div className="container-editorial">

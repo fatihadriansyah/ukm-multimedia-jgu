@@ -110,6 +110,7 @@ export interface RosterMemberItem {
   departmentLabel: string;
   photo?: string; // Opsional — jika kosong akan tampil monogram inisial yang rapi
   role?: string;
+  major: string; // Ditampilkan di halaman /anggota
 }
 
 // -----------------------------------------------------------------------------
@@ -532,6 +533,54 @@ export const activitiesData: ActivityItem[] = [
 // TODO: Ganti nama panggilan & tambahkan path `photo` (mis. "/images/anggota-nama.webp")
 // untuk anggota baru setelah foto tersedia. Jika `photo` dikosongkan, kartu otomatis
 // menampilkan monogram inisial rapi sesuai tema Light/Dark Mode.
+const memberMajors: Record<string, string> = {
+  // Teknik Informatika '24
+  rangga: "Teknik Informatika '24",
+  diffa: "Teknik Informatika '24",
+  fatih: "Teknik Informatika '24",
+  nikita: "Teknik Informatika '24",
+  dira: "Teknik Informatika '24",
+  sekar: "Teknik Informatika '24",
+  raga: "Teknik Informatika '24",
+  billy: "Teknik Informatika '24",
+  daus: "Teknik Informatika '24",
+  adit: "Teknik Informatika '24",
+  fauzan: "Teknik Informatika '24",
+  aqil: "Teknik Informatika '24",
+  apdan: "Teknik Informatika '24",
+  arya: "Teknik Informatika '24",
+  adrian: "Teknik Informatika '24",
+  rayhan: "Teknik Informatika '24",
+  ardi: "Teknik Informatika '24",
+  elishanova: "Teknik Informatika '24",
+  dipta: "Teknik Informatika '24",
+
+  // Teknik Informatika '23
+  dimas: "Teknik Informatika '23",
+  muadz: "Teknik Informatika '23",
+
+  // Bisnis Digital '24
+  anisa: "Bisnis Digital '24",
+  sasqia: "Bisnis Digital '24",
+  adinda: "Bisnis Digital '24",
+  rama: "Bisnis Digital '24",
+  reno: "Bisnis Digital '24",
+  farhan: "Bisnis Digital '24",
+  naura: "Bisnis Digital '24",
+  ginar: "Bisnis Digital '24",
+  safira: "Bisnis Digital '24",
+
+  // Manajemen '24
+  nabila: "Manajemen '24",
+  amel: "Manajemen '24",
+  mustika: "Manajemen '24",
+  iqmal: "Manajemen '24",
+  yessa: "Manajemen '24",
+
+  // Farmasi
+  rahma: "Farmasi",
+};
+
 export const allMembersData: RosterMemberItem[] = [
   // BPH & Pimpinan (12 orang — foto resmi pengurus-*.webp)
   ...membersData.map((m) => ({
@@ -541,37 +590,38 @@ export const allMembersData: RosterMemberItem[] = [
     departmentLabel: m.divisionLabel,
     photo: m.photo,
     role: m.role,
+    major: memberMajors[m.id] ?? "",
   })),
 
   // Anggota Departemen Fotografi (7 orang)
-  { id: "amel", nickname: "Amel", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-amel.webp" },
-  { id: "nikita", nickname: "Nikita", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-nikita.webp" },
-  { id: "dira", nickname: "Dira", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-dira.webp" },
-  { id: "sekar", nickname: "Sekar", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-sekar.webp" },
-  { id: "muadz", nickname: "Muadz", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-muadz.webp" },
-  { id: "raga", nickname: "Raga", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-raga.webp" },
-  { id: "billy", nickname: "Billy", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-billy.webp" },
+  { id: "amel", nickname: "Amel", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-amel.webp", major: memberMajors.amel },
+  { id: "nikita", nickname: "Nikita", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-nikita.webp", major: memberMajors.nikita },
+  { id: "dira", nickname: "Dira", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-dira.webp", major: memberMajors.dira },
+  { id: "sekar", nickname: "Sekar", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-sekar.webp", major: memberMajors.sekar },
+  { id: "muadz", nickname: "Muadz", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-muadz.webp", major: memberMajors.muadz },
+  { id: "raga", nickname: "Raga", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-raga.webp", major: memberMajors.raga },
+  { id: "billy", nickname: "Billy", department: "Fotografi", departmentLabel: "Departemen Fotografi", photo: "/images/anggota-billy.webp", major: memberMajors.billy },
 
   // Anggota Departemen Videografi (4 orang)
-  { id: "rahma", nickname: "Rahma", department: "Videografi", departmentLabel: "Departemen Videografi", photo: "/images/anggota-rahma.webp" },
-  { id: "daus", nickname: "Daus", department: "Videografi", departmentLabel: "Departemen Videografi", photo: "/images/anggota-daus.webp" },
-  { id: "adit", nickname: "Adit", department: "Videografi", departmentLabel: "Departemen Videografi", photo: "/images/anggota-adit.webp" },
-  { id: "dimas", nickname: "Dimas", department: "Videografi", departmentLabel: "Departemen Videografi", photo: "/images/anggota-dimas.webp" },
+  { id: "rahma", nickname: "Rahma", department: "Videografi", departmentLabel: "Departemen Videografi", photo: "/images/anggota-rahma.webp", major: memberMajors.rahma },
+  { id: "daus", nickname: "Daus", department: "Videografi", departmentLabel: "Departemen Videografi", photo: "/images/anggota-daus.webp", major: memberMajors.daus },
+  { id: "adit", nickname: "Adit", department: "Videografi", departmentLabel: "Departemen Videografi", photo: "/images/anggota-adit.webp", major: memberMajors.adit },
+  { id: "dimas", nickname: "Dimas", department: "Videografi", departmentLabel: "Departemen Videografi", photo: "/images/anggota-dimas.webp", major: memberMajors.dimas },
 
   // Anggota Departemen Media & Desain / MnD (7 orang)
-  { id: "aqil", nickname: "Aqil", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-aqil.webp" },
-  { id: "apdan", nickname: "Apdan", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-apdan.webp" },
-  { id: "arya", nickname: "Arya", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-arya.webp" },
-  { id: "adrian", nickname: "Adrian", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-adrian.webp" },
-  { id: "rayhan", nickname: "Rayhan", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-rayhan.webp" },
-  { id: "rama", nickname: "Rama", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-rama.webp" },
-  { id: "ardi", nickname: "Ardi", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-ardi.webp" },
+  { id: "aqil", nickname: "Aqil", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-aqil.webp", major: memberMajors.aqil },
+  { id: "apdan", nickname: "Apdan", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-apdan.webp", major: memberMajors.apdan },
+  { id: "arya", nickname: "Arya", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-arya.webp", major: memberMajors.arya },
+  { id: "adrian", nickname: "Adrian", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-adrian.webp", major: memberMajors.adrian },
+  { id: "rayhan", nickname: "Rayhan", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-rayhan.webp", major: memberMajors.rayhan },
+  { id: "rama", nickname: "Rama", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-rama.webp", major: memberMajors.rama },
+  { id: "ardi", nickname: "Ardi", department: "MnD", departmentLabel: "Departemen Media & Desain", photo: "/images/anggota-ardi.webp", major: memberMajors.ardi },
 
   // Anggota Departemen Pers (6 orang)
-  { id: "yessa", nickname: "Yessa", department: "Pers", departmentLabel: "Departemen Pers", photo: "/images/anggota-yessa.webp" },
-  { id: "sasqia", nickname: "Sasqia", department: "Pers", departmentLabel: "Departemen Pers", photo: "/images/anggota-sasqia.webp" },
-  { id: "mustika", nickname: "Mustika", department: "Pers", departmentLabel: "Departemen Pers", photo: "/images/anggota-mustika.webp" },
-  { id: "anisa", nickname: "Anisa", department: "Pers", departmentLabel: "Departemen Pers", photo: "/images/anggota-anisa.webp" },
-  { id: "ginar", nickname: "Ginar", department: "Pers", departmentLabel: "Departemen Pers", photo: "/images/anggota-ginar.webp" },
-  { id: "dipta", nickname: "Dipta", department: "Pers", departmentLabel: "Departemen Pers", photo: "/images/anggota-dipta.webp" },
+  { id: "yessa", nickname: "Yessa", department: "Pers", departmentLabel: "Departemen Pers", photo: "/images/anggota-yessa.webp", major: memberMajors.yessa },
+  { id: "sasqia", nickname: "Sasqia", department: "Pers", departmentLabel: "Departemen Pers", photo: "/images/anggota-sasqia.webp", major: memberMajors.sasqia },
+  { id: "mustika", nickname: "Mustika", department: "Pers", departmentLabel: "Departemen Pers", photo: "/images/anggota-mustika.webp", major: memberMajors.mustika },
+  { id: "anisa", nickname: "Anisa", department: "Pers", departmentLabel: "Departemen Pers", photo: "/images/anggota-anisa.webp", major: memberMajors.anisa },
+  { id: "ginar", nickname: "Ginar", department: "Pers", departmentLabel: "Departemen Pers", photo: "/images/anggota-ginar.webp", major: memberMajors.ginar },
+  { id: "dipta", nickname: "Dipta", department: "Pers", departmentLabel: "Departemen Pers", photo: "/images/anggota-dipta.webp", major: memberMajors.dipta },
 ];

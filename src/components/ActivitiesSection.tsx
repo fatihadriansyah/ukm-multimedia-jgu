@@ -22,6 +22,7 @@ const layoutClasses: Record<ActivityItem["layout"], string> = {
   tall: "md:col-span-5",
   compact: "md:col-span-5",
   wide: "md:col-span-7",
+  full: "md:col-span-12",
 };
 
 const aspectClasses: Record<ActivityItem["layout"], string> = {
@@ -29,6 +30,7 @@ const aspectClasses: Record<ActivityItem["layout"], string> = {
   tall: "md:aspect-[4/3.6]",
   compact: "md:aspect-[16/10]",
   wide: "md:aspect-[16/9]",
+  full: "md:aspect-[21/9]",
 };
 
 function TiltActivityCard({
@@ -299,14 +301,16 @@ export function ActivitiesSection() {
                   </>
                 )}
 
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-full border border-line bg-surface/85 px-4 py-1.5 text-[11.5px] text-ink backdrop-blur-md sm:left-4 sm:right-4 sm:py-2 sm:text-xs">
-                  <span className="truncate">
-                    {selectedActivity.gallery[galleryIndex].caption}
-                  </span>
-                  <span className="shrink-0 font-semibold text-accent">
-                    {galleryIndex + 1} / {selectedActivity.gallery.length}
-                  </span>
-                </div>
+                {selectedActivity.gallery.length > 1 && (
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-full border border-line bg-surface/85 px-4 py-1.5 text-[11.5px] text-ink backdrop-blur-md sm:left-4 sm:right-4 sm:py-2 sm:text-xs">
+                    <span className="truncate">
+                      {selectedActivity.gallery[galleryIndex].caption}
+                    </span>
+                    <span className="shrink-0 font-semibold text-accent">
+                      {galleryIndex + 1} / {selectedActivity.gallery.length}
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* Detail Content */}

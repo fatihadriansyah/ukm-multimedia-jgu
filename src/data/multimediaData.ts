@@ -94,7 +94,7 @@ export interface ActivityItem {
     src: string;
     caption: string;
   }[];
-  layout: "featured" | "tall" | "wide" | "compact";
+  layout: "featured" | "tall" | "wide" | "compact" | "full";
   credits: string;
 }
 
@@ -472,20 +472,11 @@ export const activitiesData: ActivityItem[] = [
     // TODO: Ganti dengan deskripsi asli kegiatan Hunting Vol. 3
     description:
       "Edisi ketiga program Hunting Multimedia mengajak anggota keluar dari rutinitas kampus untuk memotret ritme kota di sepanjang jalur stasiun. Fokus utama terletak pada pembacaan warna, komposisi geometris, dan kepekaan terhadap momen singkat.",
-    // TODO: Ganti dengan foto asli kegiatan (mis. /images/kegiatan-color-track.jpg)
     coverImage: "/images/kegiatan-color-track.svg",
     gallery: [
       {
         src: "/images/kegiatan-color-track.svg",
-        caption: "Frame utama Color Track — placeholder galeri 01",
-      },
-      {
-        src: "/images/dept-fotografi.webp",
-        caption: "Tim Departemen Fotografi UKM Multimedia JGU",
-      },
-      {
-        src: "/images/hero-baramedia.webp",
-        caption: "Dokumentasi bersama UKM Multimedia JGU",
+        caption: "Hunting Vol. 3: Color Track — Station Explorer",
       },
     ],
     layout: "featured",
@@ -502,72 +493,15 @@ export const activitiesData: ActivityItem[] = [
     // TODO: Ganti dengan deskripsi asli kegiatan Hunting Vol. 2
     description:
       "Perjalanan visual ke salah satu kawasan paling ikonik di Bogor. Anggota berlatih menangkap karakter street photography, interaksi manusia, serta warna khas ruang publik sejak pagi hingga siang hari.",
-    // Foto asli kegiatan Hunting Vol. 2 (dari Surya Kencana.JPG)
     coverImage: "/images/kegiatan-suryakencana.webp",
     gallery: [
       {
         src: "/images/kegiatan-suryakencana.webp",
         caption: "Dokumentasi Hunting Vol. 2: Goes To Suryakencana",
       },
-      {
-        src: "/images/dept-videografi.webp",
-        caption: "Tim Departemen Videografi UKM Multimedia JGU",
-      },
     ],
     layout: "tall",
     credits: "UKM Multimedia JGU",
-  },
-  {
-    id: "pbak-2024",
-    title: "PBAK 2024",
-    date: "2024",
-    year: "2024",
-    category: "Liputan Kampus",
-    location: "Jakarta Global University",
-    summary: "Dokumentasi penuh penyambutan mahasiswa baru dan perkenalan ekosistem organisasi kampus.",
-    // TODO: Ganti dengan deskripsi asli kegiatan PBAK 2024
-    description:
-      "Kolaborasi lintas departemen untuk mengabadikan rangkaian Pengenalan Budaya Akademik dan Kemahasiswaan 2024. Mulai dari liputan foto panggung, video rekap harian, hingga desain publikasi cepat.",
-    // TODO: Ganti dengan foto asli kegiatan (mis. /images/kegiatan-pbak-2024.jpg)
-    coverImage: "/images/kegiatan-pbak-2024.svg",
-    gallery: [
-      {
-        src: "/images/kegiatan-pbak-2024.svg",
-        caption: "Dokumentasi panggung PBAK 2024 — placeholder galeri 01",
-      },
-      {
-        src: "/images/dept-pers.webp",
-        caption: "Tim Departemen Pers UKM Multimedia JGU",
-      },
-    ],
-    layout: "compact",
-    credits: "Seluruh Departemen",
-  },
-  {
-    id: "mm-peduli",
-    title: "MM Peduli",
-    date: "Program Berkelanjutan",
-    year: "2025–2026",
-    category: "Sosial & Dokumentasi",
-    location: "Sekitar Kampus & Komunitas",
-    summary: "Aksi berbagi dan dokumentasi cerita kemanusiaan sebagai bentuk kepedulian bersama.",
-    // TODO: Ganti dengan deskripsi asli kegiatan MM Peduli
-    description:
-      "Selain berkarya di balik lensa, UKM Multimedia JGU juga hadir untuk masyarakat melalui kegiatan sosial MM Peduli. Setiap agenda dirangkum secara sensitif agar pesan empati tersampaikan dengan jujur.",
-    // TODO: Ganti dengan foto asli kegiatan (mis. /images/kegiatan-mm-peduli.jpg)
-    coverImage: "/images/kegiatan-mm-peduli.svg",
-    gallery: [
-      {
-        src: "/images/kegiatan-mm-peduli.svg",
-        caption: "Dokumentasi kegiatan sosial MM Peduli — placeholder galeri 01",
-      },
-      {
-        src: "/images/dept-mnd.webp",
-        caption: "Tim Departemen Media & Desain UKM Multimedia JGU",
-      },
-    ],
-    layout: "wide",
-    credits: "BPH & Departemen Pers",
   },
   {
     id: "hunting-bukber",
@@ -586,12 +520,8 @@ export const activitiesData: ActivityItem[] = [
         src: "/images/kegiatan-hunting-bukber.webp",
         caption: "Dokumentasi kebersamaan Hunting x Bukber",
       },
-      {
-        src: "/images/hero-baramedia.webp",
-        caption: "Foto bersama UKM Multimedia JGU",
-      },
     ],
-    layout: "wide",
+    layout: "full",
     credits: "Seluruh Anggota BARAMEDIA",
   },
 ];

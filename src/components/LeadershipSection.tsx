@@ -139,7 +139,7 @@ export function LeadershipSection() {
             Kepala &amp; Wakil Departemen
           </h3>
 
-          <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-5">
             {deptMembers.map((member) => (
               <TiltMemberCard key={member.id} member={member} />
             ))}

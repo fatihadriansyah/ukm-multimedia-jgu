@@ -1,18 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { brandInfo } from "@/data/multimediaData";
+import { HeroLogo3D } from "@/components/HeroLogo3D";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const visualRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -20,23 +19,9 @@ export function HeroSection() {
     if (prefersReduced || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      if (visualRef.current) {
-        gsap.to(visualRef.current, {
-          yPercent: 10,
-          scale: 1.04,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
-
       if (headlineRef.current) {
         gsap.to(headlineRef.current, {
-          y: -26,
+          y: -22,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -57,63 +42,67 @@ export function HeroSection() {
     <section
       id="beranda"
       ref={sectionRef}
-      className="relative flex min-h-screen flex-col justify-between overflow-x-clip bg-bg pt-28 sm:pt-36"
+      className="relative flex min-h-screen flex-col justify-between overflow-x-clip bg-bg pt-24 sm:pt-32"
     >
-      {/* Editorial Top Composition */}
-      <div className="container-editorial flex flex-1 flex-col justify-center pb-14 lg:pb-20">
-        <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Primary Typography Block */}
-          <div className="lg:col-span-8">
+      {/* Editorial 2-Column Hero with 3D Rotating Logo */}
+      <div className="container-editorial flex flex-1 flex-col justify-center py-8 sm:py-12 lg:py-16">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+          {/* Left: Headline, Short Copy & CTA */}
+          <div className="order-2 flex flex-col gap-6 lg:order-1 lg:col-span-7">
+            <div>
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="mb-4 text-sm font-semibold tracking-wide text-accent sm:mb-5 sm:text-[15px]"
+              >
+                {brandInfo.university} &middot; {brandInfo.cabinetFull}
+              </motion.p>
+
+              <h1
+                ref={headlineRef}
+                className="font-display text-[clamp(2.85rem,7.2vw,6.2rem)] font-bold leading-[0.94] tracking-[-0.04em] text-ink"
+              >
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: "105%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: 0.72, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                    className="block"
+                  >
+                    UKM Multimedia
+                  </motion.span>
+                </span>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: "105%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: 0.72, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                    className="block text-accent"
+                  >
+                    {brandInfo.cabinetName}
+                  </motion.span>
+                </span>
+              </h1>
+            </div>
+
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-5 text-sm font-semibold tracking-wide text-accent sm:text-[15px]"
+              transition={{ duration: 0.6, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-[44ch] text-[15px] leading-[1.7] text-ink-muted sm:text-[16.5px]"
             >
-              {brandInfo.university} &middot; {brandInfo.cabinetFull}
-            </motion.p>
-
-            <h1
-              ref={headlineRef}
-              className="font-display text-[clamp(3.1rem,8.4vw,7.4rem)] font-bold leading-[0.93] tracking-[-0.04em] text-ink"
-            >
-              <span className="block overflow-hidden">
-                <motion.span
-                  initial={{ y: "105%" }}
-                  animate={{ y: "0%" }}
-                  transition={{ duration: 0.72, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                  className="block"
-                >
-                  UKM Multimedia
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden">
-                <motion.span
-                  initial={{ y: "105%" }}
-                  animate={{ y: "0%" }}
-                  transition={{ duration: 0.72, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
-                  className="block text-accent"
-                >
-                  {brandInfo.cabinetName}
-                </motion.span>
-              </span>
-            </h1>
-          </div>
-
-          {/* Concise Intro & Action Block */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col gap-6 lg:col-span-4 lg:pb-2"
-          >
-            <p className="max-w-[38ch] text-[15.5px] leading-[1.68] text-ink-muted sm:text-[16.5px]">
               Ruang kolektif mahasiswa untuk fotografi, videografi, desain visual,
               dan jurnalistik kampus. Bergerak jujur, rapi, dan searah menuju{" "}
               <strong className="font-semibold text-ink">#{brandInfo.tagline}</strong>.
-            </p>
+            </motion.p>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.68, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-wrap items-center gap-3 pt-1"
+            >
               <motion.a
                 href="#kegiatan"
                 whileHover={{ y: -2 }}
@@ -132,34 +121,19 @@ export function HeroSection() {
                 Kenal Lebih Dekat
                 <ArrowRight className="h-4 w-4" strokeWidth={2} />
               </motion.a>
-            </div>
+            </motion.div>
+          </div>
+
+          {/* Right: 3D Auto-Rotating Multimedia Logo */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.85, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="order-1 lg:order-2 lg:col-span-5 lg:-mt-8"
+          >
+            <HeroLogo3D />
           </motion.div>
         </div>
-
-        {/* Hero Visual Frame with Parallax */}
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.68, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-12 overflow-hidden rounded-[26px] border border-line bg-bg-soft sm:mt-16 sm:rounded-[32px]"
-        >
-          <div className="relative aspect-[16/10] w-full overflow-hidden sm:aspect-[16/9]">
-            <div ref={visualRef} className="absolute inset-0 scale-105 will-change-transform">
-              <Image
-                src={brandInfo.heroGroupImage}
-                alt={`Dokumentasi bersama ${brandInfo.name} - ${brandInfo.cabinetName}`}
-                fill
-                priority
-                className="object-cover object-[50%_38%]"
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface px-5 py-3.5 text-xs font-medium text-ink-muted sm:px-7 sm:text-[13px]">
-            <span>Kabinet {brandInfo.cabinetName} &mdash; Jakarta Global University</span>
-            <span className="text-accent">#{brandInfo.tagline}</span>
-          </div>
-        </motion.div>
       </div>
 
       {/* Running Marquee Ticker */}

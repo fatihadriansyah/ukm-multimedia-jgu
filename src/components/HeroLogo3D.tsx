@@ -116,7 +116,7 @@ export function HeroLogo3D() {
         const center = box.getCenter(new THREE.Vector3());
         const size = box.getSize(new THREE.Vector3());
         const maxDim = Math.max(size.x, size.y, size.z) || 1;
-        const scale = 2.18 / maxDim;
+        const scale = 2.58 / maxDim;
 
         root.scale.setScalar(scale);
         root.position.set(
@@ -162,10 +162,10 @@ export function HeroLogo3D() {
       if (prefersReduced) return;
 
       const t = (now - start) / 1000;
-      pivot.rotation.y = t * 0.24;
-      pivot.rotation.x = Math.sin(t * 0.36) * 0.16;
-      pivot.rotation.z = Math.sin(t * 0.26) * 0.07;
-      pivot.position.y = Math.sin(t * 0.72) * 0.06;
+      pivot.rotation.y = t * 0.42;
+      pivot.rotation.x = Math.sin(t * 0.46) * 0.16;
+      pivot.rotation.z = Math.sin(t * 0.34) * 0.07;
+      pivot.position.y = Math.sin(t * 0.85) * 0.06;
 
       renderer.render(scene, camera);
     };

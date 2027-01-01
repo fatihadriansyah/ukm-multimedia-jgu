@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import {
   allMembersData,
-  brandInfo,
   type DepartmentKey,
   type RosterMemberItem,
 } from "@/data/multimediaData";
@@ -111,10 +110,7 @@ export function MembersDirectoryClient() {
 
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-sm font-semibold text-accent">
-                {brandInfo.name} &middot; {brandInfo.cabinetName}
-              </p>
-              <h1 className="mt-2 font-display text-4xl font-bold leading-[1.03] tracking-[-0.03em] text-ink sm:text-6xl">
+              <h1 className="font-display text-4xl font-bold leading-[1.03] tracking-[-0.03em] text-ink sm:text-6xl">
                 Seluruh Anggota
               </h1>
             </div>
